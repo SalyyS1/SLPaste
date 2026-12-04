@@ -1,7 +1,7 @@
 {
   "name": "slpaste",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Local-first Windows and macOS clipboard manager with full Vietnamese support (Tauri 2 + Rust).",
   "author": "SalyyS1",
   "license": "Apache-2.0",

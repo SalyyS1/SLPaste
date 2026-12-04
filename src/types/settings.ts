@@ -14,8 +14,8 @@ import type {
  * Rust 端新增/重命名字段时，**本文件必须同步修改**，否则前端读到的是空字段，组件渲染会失真而无报错。
  */
 
-/** Rust enum `Theme`（`rename_all = "lowercase"`）。 */
-export type Theme = "auto" | "light" | "dark";
+/** Rust enum `Theme` (`rename_all = "camelCase"`). */
+export type Theme = "aqua" | "aquaDark" | "auto" | "light" | "dark";
 
 /** Rust enum `Language`（手动 `serde(rename)`）。 */
 export type Language = "vi-VN" | "en-US" | "zh-CN";

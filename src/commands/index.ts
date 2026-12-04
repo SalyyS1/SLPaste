@@ -1173,6 +1173,52 @@ export const updateClipboardItemNote = async (
   return result;
 };
 
+export const getClipboardItemFullText = (id: string) => {
+  return call<string>(
+    TAURI_COMMAND.GET_CLIPBOARD_ITEM_FULL_TEXT,
+    "commands:labels.readClipboard",
+    { id },
+  );
+};
+
+export const updateClipboardItemText = async (id: string, content: string) => {
+  await call<void>(
+    TAURI_COMMAND.UPDATE_CLIPBOARD_ITEM_TEXT,
+    "commands:labels.saveNote",
+    { content, id },
+  );
+};
+
+export const createClipboardTextItem = async (params: {
+  content: string;
+  groupId?: string | null;
+  isFavorite?: boolean;
+  isPinned?: boolean;
+  note?: string | null;
+}) => {
+  return call<string>(
+    TAURI_COMMAND.CREATE_CLIPBOARD_TEXT_ITEM,
+    "commands:labels.saveNote",
+    {
+      content: params.content,
+      groupId: params.groupId ?? null,
+      isFavorite: Boolean(params.isFavorite),
+      isPinned: Boolean(params.isPinned),
+      note: params.note ?? null,
+    },
+  );
+};
+
+export const getClipboardWatcherPaused = () => {
+  return invoke<boolean>(TAURI_COMMAND.GET_CLIPBOARD_WATCHER_PAUSED);
+};
+
+export const setClipboardWatcherPaused = (paused: boolean) => {
+  return invoke<boolean>(TAURI_COMMAND.SET_CLIPBOARD_WATCHER_PAUSED, {
+    paused,
+  });
+};
+
 /**
  * 按窗口 label 显示窗口（偏好窗口、剪贴板窗口等）。
  */

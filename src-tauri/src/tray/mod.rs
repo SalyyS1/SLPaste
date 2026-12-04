@@ -11,7 +11,7 @@ use tauri::path::BaseDirectory;
 use tauri::tray::TrayIconBuilder;
 #[cfg(target_os = "windows")]
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_opener::OpenerExt;
 
 use crate::clipboard::WatcherPause;
@@ -97,7 +97,7 @@ pub fn apply(app: &AppHandle, settings: &Settings) -> Result<()> {
 }
 
 /// 重建菜单但不动可见性，用于「停止/开启监听」翻转后只刷文案。
-fn rebuild_menu(app: &AppHandle) -> Result<()> {
+pub(crate) fn rebuild_menu(app: &AppHandle) -> Result<()> {
     let Some(tray) = app.tray_by_id(TRAY_ID) else {
         return Ok(());
     };
@@ -229,6 +229,7 @@ fn handle_menu_event(app: &AppHandle, id: &str) {
                 let next = !pause.is_paused();
                 pause.set_paused(next);
                 log::info!("clipboard watcher paused = {next}");
+                let _ = app.emit("clipboard://watcher-paused", next);
                 if let Err(err) = rebuild_menu(app) {
                     log::warn!("rebuild tray menu after toggle failed: {err}");
                 }

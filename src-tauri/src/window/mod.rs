@@ -191,6 +191,16 @@ pub fn toggle_window(app_handle: &AppHandle, label: &str) -> Result<()> {
     }
 }
 
+pub fn prepare_target_focus_for_paste(app_handle: &AppHandle) -> Result<()> {
+    #[cfg(target_os = "windows")]
+    return windows::prepare_target_focus_for_paste(app_handle);
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = app_handle;
+        Ok(())
+    }
+}
+
 pub fn show_taskbar_icon(app_handle: &AppHandle, visible: bool) -> Result<()> {
     #[cfg(target_os = "macos")]
     return macos::show_taskbar_icon(app_handle, visible);
@@ -280,7 +290,7 @@ pub fn build_preference_window(app_handle: &AppHandle) -> Result<()> {
         PREFERENCE_WINDOW_LABEL,
         WebviewUrl::App("index.html/#/preference".into()),
     )
-    .title("EcoPaste Preference")
+    .title("SLPaste Preference")
     .inner_size(960.0, 600.0)
     .min_inner_size(960.0, 600.0)
     .center()
@@ -313,7 +323,7 @@ pub fn build_update_window(app_handle: &AppHandle) -> Result<()> {
         UPDATE_WINDOW_LABEL,
         WebviewUrl::App("index.html/#/update".into()),
     )
-    .title("EcoPaste Update")
+    .title("SLPaste Update")
     .inner_size(520.0, 230.0)
     .min_inner_size(520.0, 230.0)
     .center()
@@ -352,7 +362,7 @@ pub fn build_onboarding_window(app_handle: &AppHandle) -> Result<()> {
         ONBOARDING_WINDOW_LABEL,
         WebviewUrl::App("index.html/#/onboarding".into()),
     )
-    .title("EcoPaste Onboarding")
+    .title("SLPaste Onboarding")
     .inner_size(900.0, 600.0)
     .center()
     .resizable(false)

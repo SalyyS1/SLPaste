@@ -60,6 +60,7 @@ import {
   useClipboardPreviewController,
 } from "../hooks/useClipboardPreviewController";
 import ClipboardCard from "./cards/ClipboardCard";
+import EditTransformModal from "./EditTransformModal";
 import NoteModal from "./NoteModal";
 
 /** 前 10 项的快捷键：index 0-8 对应 1-9，index 9 对应 0 */
@@ -90,6 +91,7 @@ const List: FC = () => {
   const [isModifierPressed, setIsModifierPressed] = useState(false);
   const [customGroups, setCustomGroups] = useState<ClipboardGroupRecord[]>([]);
   const [noteTarget, setNoteTarget] = useState<ClipboardItem | null>(null);
+  const [editTarget, setEditTarget] = useState<ClipboardItem | null>(null);
   const virtuosoRef = useRef<VirtuosoHandle>(null);
   const isAtTopRef = useRef(true);
   const itemElementMapRef = useRef(new Map<string, HTMLDivElement>());
@@ -689,6 +691,17 @@ const List: FC = () => {
       return;
     }
 
+    if (eventModifierPressed && event.key.toLowerCase() === "e") {
+      event.preventDefault();
+
+      const activeItem = getActiveItem();
+      if (!activeItem || activeItem.kind !== "text") return;
+
+      closePreview("shortcutEditText");
+      setEditTarget(activeItem);
+      return;
+    }
+
     if (eventModifierPressed && event.key.toLowerCase() === "m") {
       event.preventDefault();
 
@@ -811,6 +824,14 @@ const List: FC = () => {
         item={noteTarget}
         onClose={handleCloseNote}
         onSaved={handleNoteSaved}
+      />
+
+      <EditTransformModal
+        item={editTarget}
+        onClose={() => setEditTarget(null)}
+        onSaved={() => {
+          reload();
+        }}
       />
     </div>
   );
@@ -963,6 +984,16 @@ const List: FC = () => {
       }
 
       setSelectedId(item.id);
+    };
+
+    const handleClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+      if (event.button !== 0) return;
+
+      if (event.shiftKey) {
+        closePreview("shiftClickPastePlain");
+        pasteClipboardItem(item.id, true);
+        return;
+      }
 
       if (autoPaste === "singleClickPaste") {
         closePreview("singleClickPaste");
@@ -1019,7 +1050,16 @@ const List: FC = () => {
           }
           item={item}
           onAuxClick={handleAuxClick}
+          onClick={handleClick}
           onDoubleClick={handleDoubleClick}
+          onEditText={
+            item.kind === "text"
+              ? () => {
+                  closePreview("editText");
+                  setEditTarget(item);
+                }
+              : void 0
+          }
           onMouseDown={handleMouseDown}
           onOpenLink={handleOpenLink}
           onPointerEnter={handlePointerEnter}

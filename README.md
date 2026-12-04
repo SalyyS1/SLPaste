@@ -16,18 +16,15 @@ Khi tải bản phát hành cũ của EcoPaste trên Windows, người dùng th�
 6. **Ghim cửa sổ không nuốt phím app khác:** Khi bật ghim cửa sổ Clipboard, bàn phím vẫn gõ bình thường ở trình duyệt/editor khác khi chuyển tiêu điểm.
 7. **Loại bỏ hoàn toàn tên miền cập nhật đã hết hạn (`ecopaste.cn`):** Kiểm tra phát hành sạch sẽ qua GitHub Releases của `SalyyS1/SLPaste`.
 
-## Tính năng nổi bật
+## Tính năng nổi bật (v1.3.0)
 
-- **100% Tiếng Việt mặc định** (672 chuỗi giao diện + menu chuột phải native + menu khay hệ thống), chuyển nhanh `VI / EN` ngay trên thanh tiêu đề.
-- **Giao diện Slate-Navy / Cyan hiện đại** với phông chữ tự nhúng **Be Vietnam Pro** và **JetBrains Mono** hiển thị dấu tiếng Việt sắc nét ngay cả khi không có mạng.
-- **Nhận diện thông minh nội dung sao chép:** Văn bản, HTML/RTF, hình ảnh, tệp tin/thư mục, ô xem trước mã màu HEX/RGB, huy hiệu tên miền cho liên kết URL.
-- **Phím tắt tiện lợi:**
-  - `Alt + C`: Mở / ẩn nhanh cửa sổ Clipboard (tùy chọn thay thế `Win + V` trong Cài đặt).
-  - `Alt + X` hoặc nút bánh răng trên thanh tiêu đề: Mở Cài đặt.
-  - `Space` (nhấn giữ): Xem trước đầy đủ nội dung đang chọn.
-  - `Ctrl + 1..0`: Dán nhanh 1 trong 10 mục đầu tiên.
-  - `Ctrl + F`: Nhảy vào ô tìm kiếm.
-  - `Ctrl + P`: Ghim / bỏ ghim cửa sổ.
+- **Dán nhanh kiểu Windows (`Win + V` + 1-Click Paste mặc định):** Nhấn `Win + V` (hoặc `Alt + C`) để mở bảng clipboard ngay tại con trỏ chuột, bấm **1 chạm** vào bất kỳ mục nào để dán ngay vào ứng dụng đang làm việc (tự khôi phục tiêu điểm cửa sổ trước đó ngay cả sau khi tìm kiếm hoặc khi ghim cửa sổ). Nhấn **`Shift + Click`** để dán nhanh dạng văn bản thuần (xóa định dạng).
+- **Giao diện Crystal Aqua & Deep Ocean Aqua + Logo mới:** Chủ đề Aqua Sáng / Aqua Tối sắc nét với nút chuyển nhanh ngay trên thanh tiêu đề, đồng bộ phông chữ tự nhúng **Be Vietnam Pro** và **JetBrains Mono**.
+- **Sửa & Biến đổi văn bản thông minh (`Ctrl + E`):** Sửa trực tiếp nội dung đã sao chép kèm bộ công cụ chuyển đổi 1 chạm: **Bỏ dấu Tiếng Việt**, `IN HOA` / `in thường` / `Hoa Đầu Từ`, gọn dòng & khoảng trắng, tạo `URL Slug`, định dạng / nén `JSON`, mã hóa / giải mã `Base64` và `URL`, rồi bấm **Lưu & Dán ngay**.
+- **Tạo đoạn mẫu nhanh (`Ctrl + I` / nút `+`):** Tự thêm đoạn văn bản mẫu kèm chèn nhanh Ngày/Giờ hiện tại và ghim lên đầu danh sách.
+- **Chế độ Tạm dừng lưu (Incognito Shield):** Bấm biểu tượng khiên trên thanh tiêu đề để tạm dừng ghi lịch sử clipboard khi sao chép mật khẩu hoặc mã OTP.
+- **100% Tiếng Việt mặc định** (704 chuỗi giao diện + menu chuột phải native + menu khay hệ thống), chuyển nhanh `VI / EN` ngay trên thanh tiêu đề.
+- **Nhận diện thông minh nội dung sao chép:** Văn bản, HTML/RTF, hình ảnh, tệp tin/thư mục, ô xem trước mã màu HEX/RGB, huy hiệu tên miền cho liên kết URL và huy hiệu số thứ tự `1..9` (`Ctrl + 1..9` dán tức thì).
 - **Sao lưu mã hóa cục bộ:** Hỗ trợ xuất/nhập tệp `.ecopastebak` (tương thích ngược với bản sao lưu của EcoPaste cũ).
 
 ## Ghi nhận mã nguồn mở (Attribution)

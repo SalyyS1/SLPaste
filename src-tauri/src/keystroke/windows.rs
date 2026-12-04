@@ -1,68 +1,46 @@
 use anyhow::anyhow;
 use std::mem::{size_of, zeroed};
 use winapi::um::winuser::{
-    SendInput, INPUT, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, VK_CONTROL,
+    GetAsyncKeyState, SendInput, INPUT, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_KEYUP, VK_CONTROL,
+    VK_LWIN, VK_MENU, VK_RWIN, VK_SHIFT,
 };
 
 use crate::core::error::Result;
 
-/// V 键的虚拟键码，winapi 未直接导出。
 const VK_V: u16 = 0x56;
 
-/// 向系统事件队列投递一次 Ctrl+V，模拟「粘贴」。
-///
-/// 之所以选 Ctrl+V 而非 Shift+Insert：
-/// - Monaco editor（VS Code 聊天输入、所有 Web 嵌入式代码编辑器）把 Insert 解释为
-///   「切换插入/改写模式」并吞掉 Shift 修饰，导致「粘贴失效 + 光标变成块状」。
-/// - Ctrl+V 是 Windows / Chromium / Electron / 现代 IDE 输入控件普遍约定，
-///   与剪贴板内容类型无关，覆盖面最广。
-pub fn simulate_paste() -> Result<()> {
-    let mut inputs: [INPUT; 4] = unsafe { zeroed() };
+fn key_input(vk: u16, key_up: bool) -> INPUT {
+    let mut input: INPUT = unsafe { zeroed() };
+    input.type_ = INPUT_KEYBOARD;
+    unsafe {
+        *input.u.ki_mut() = KEYBDINPUT {
+            wVk: vk,
+            wScan: 0,
+            dwFlags: if key_up { KEYEVENTF_KEYUP } else { 0 },
+            time: 0,
+            dwExtraInfo: 0,
+        };
+    }
+    input
+}
 
-    // Ctrl 按下
-    inputs[0].type_ = INPUT_KEYBOARD;
-    unsafe {
-        *inputs[0].u.ki_mut() = KEYBDINPUT {
-            wVk: VK_CONTROL as u16,
-            wScan: 0,
-            dwFlags: 0,
-            time: 0,
-            dwExtraInfo: 0,
-        };
+/// Injects Ctrl+V into the currently focused external window.
+/// Releases any physically held Win/Alt/Shift modifiers first so fast Win+V or
+/// Shift+Click single-click pastes always arrive as a clean Ctrl+V chord.
+pub fn simulate_paste() -> Result<()> {
+    let mut inputs: Vec<INPUT> = Vec::with_capacity(8);
+
+    for modifier in [VK_LWIN, VK_RWIN, VK_MENU, VK_SHIFT] {
+        let down = unsafe { (GetAsyncKeyState(modifier) as u16 & 0x8000) != 0 };
+        if down {
+            inputs.push(key_input(modifier as u16, true));
+        }
     }
-    // V 按下
-    inputs[1].type_ = INPUT_KEYBOARD;
-    unsafe {
-        *inputs[1].u.ki_mut() = KEYBDINPUT {
-            wVk: VK_V,
-            wScan: 0,
-            dwFlags: 0,
-            time: 0,
-            dwExtraInfo: 0,
-        };
-    }
-    // V 抬起
-    inputs[2].type_ = INPUT_KEYBOARD;
-    unsafe {
-        *inputs[2].u.ki_mut() = KEYBDINPUT {
-            wVk: VK_V,
-            wScan: 0,
-            dwFlags: KEYEVENTF_KEYUP,
-            time: 0,
-            dwExtraInfo: 0,
-        };
-    }
-    // Ctrl 抬起
-    inputs[3].type_ = INPUT_KEYBOARD;
-    unsafe {
-        *inputs[3].u.ki_mut() = KEYBDINPUT {
-            wVk: VK_CONTROL as u16,
-            wScan: 0,
-            dwFlags: KEYEVENTF_KEYUP,
-            time: 0,
-            dwExtraInfo: 0,
-        };
-    }
+
+    inputs.push(key_input(VK_CONTROL as u16, false));
+    inputs.push(key_input(VK_V, false));
+    inputs.push(key_input(VK_V, true));
+    inputs.push(key_input(VK_CONTROL as u16, true));
 
     let sent = unsafe {
         SendInput(

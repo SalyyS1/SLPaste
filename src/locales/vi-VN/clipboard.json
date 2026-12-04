@@ -23,7 +23,24 @@
     "searchGroupFavorites": "Không có mục yêu thích trong \"{{group}}\" khớp \"{{keyword}}\"",
     "searchHistory": "Không tìm thấy kết quả cho \"{{keyword}}\""
   },
+  "edit": {
+    "placeholder": "Chỉnh sửa nội dung văn bản...",
+    "saveAndPaste": "Lưu & Dán ngay",
+    "saved": "Đã lưu thay đổi",
+    "stats": "{{chars}} ký tự · {{words}} từ · {{lines}} dòng",
+    "tfJsonMin": "JSON Nén",
+    "tfJsonPretty": "JSON Đẹp",
+    "tfLower": "in thường",
+    "tfStripVi": "Bỏ dấu TV",
+    "tfTitle": "Hoa Đầu Từ",
+    "tfTrim": "Gọn dòng",
+    "tfUpper": "IN HOA",
+    "title": "Sửa & Biến đổi nhanh",
+    "transformFailed": "Không thể chuyển đổi định dạng văn bản này"
+  },
   "footer": {
+    "editHint": "Shift+Click: Thuần · Ctrl+E: Sửa",
+    "instantHint": "Click: Dán ngay · Shift+Click: Thuần",
     "shortcuts": "Phím tắt",
     "total": "{{count}} mục"
   },
@@ -54,10 +71,27 @@
     "clearRecords": "Xóa lịch sử",
     "logoAlt": "Biểu tượng SLPaste",
     "moreActions": "Thao tác khác",
+    "newSnippet": "Tạo đoạn mẫu mới (Ctrl+I)",
     "openPreference": "Cài đặt",
+    "pauseCapture": "Tạm dừng lưu clipboard",
+    "pausedBanner": "Đang tạm dừng lưu clipboard",
     "pin": "Ghim cửa sổ",
+    "resumeCapture": "Tiếp tục lưu clipboard",
+    "resumeNow": "Bật lại",
     "searchPlaceholder": "Tìm trong clipboard...",
+    "toggleAquaTheme": "Đổi giao diện Aqua Sáng / Tối",
     "unpin": "Bỏ ghim"
+  },
+  "snippet": {
+    "contentPlaceholder": "Nhập nội dung văn bản mẫu...",
+    "created": "Đã thêm đoạn mẫu mới",
+    "insertDate": "Ngày",
+    "insertDateTime": "Ngày & Giờ",
+    "insertTime": "Giờ",
+    "markFavorite": "Đánh dấu Yêu thích",
+    "notePlaceholder": "Ghi chú ngắn (tùy chọn)...",
+    "pinTop": "Ghim lên đầu danh sách",
+    "title": "Tạo đoạn mẫu nhanh"
   },
   "note": {
     "placeholder": "Thêm ghi chú cho mục này...",

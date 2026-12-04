@@ -19,15 +19,16 @@ pub use app_store::AppIconStore;
 pub use apps_registry::{
     add_app_from_path, delete_unreferenced_apps, refresh_running_apps, AppsRegistry,
 };
-pub use detect::sanitize_css_color;
+pub use detect::{detect_text_sub_kind, sanitize_css_color};
 pub use file_icon_store::FileIconStore;
 pub use guard::WritebackGuard;
 pub use icon::{get_icon_cache_key, icon_png, DIR_CACHE_KEY};
 #[cfg(test)]
 pub use ingest::build_item;
-pub use ingest::build_item_with_settings;
+pub use ingest::{build_item_with_settings, SUMMARY_MAX_CHARS};
 pub use payload::{ClipboardPayload, ImagePayload, TextPayload};
 pub use read::ClipboardReader;
+pub use secrets::contains_secret;
 pub use sound::play_copy_sound;
 pub use source::detect_frontmost;
 pub use storage::ImageStore;

@@ -530,6 +530,8 @@ export const preferenceTabs: PreferenceTab[] = [
           {
             control: {
               options: [
+                { value: "aqua" },
+                { value: "aquaDark" },
                 { value: "auto" },
                 { value: "light" },
                 { value: "dark" },
@@ -537,7 +539,7 @@ export const preferenceTabs: PreferenceTab[] = [
               type: "segmented",
             },
             id: "appearance.theme",
-            keywords: ["theme", "dark", "light"],
+            keywords: ["theme", "aqua", "dark", "light"],
             path: ["appearance", "theme"],
             value: (settings) => {
               return settings.appearance.theme;

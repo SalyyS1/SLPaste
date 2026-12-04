@@ -213,9 +213,11 @@
           "title": "Số dòng văn bản tối đa"
         },
         "theme": {
-          "description": "Chọn giao diện Sáng, Tối hoặc tự động theo hệ điều hành.",
+          "description": "Chọn giao diện Crystal Aqua (Sáng / Tối), chuẩn Sáng / Tối hoặc tự động theo hệ điều hành.",
           "options": {
-            "auto": "Theo hệ thống",
+            "aqua": "Aqua Sáng",
+            "aquaDark": "Aqua Tối",
+            "auto": "Hệ thống",
             "dark": "Tối",
             "light": "Sáng"
           },

@@ -5,30 +5,31 @@ import CustomIconButton from "@/components/CustomIconButton";
 import KeyHint from "@/components/KeyHint";
 import Popover from "@/components/Popover";
 import { clipboardStatsState } from "@/stores/clipboardStats";
+import { settingsState } from "@/stores/settings";
 import ShortcutList from "./ShortcutList";
 
-/**
- * 剪贴板窗口底部条：左侧统计当前过滤下的总条数（由 List 写入共享 store，
- * Rust 列表查询附带返回），右侧展示窗口快捷键提示。
- */
 const Footer = () => {
   const { t } = useTranslation("clipboard");
   const { total } = useSnapshot(clipboardStatsState);
-
-  // Popover 打开时强制收起 Tooltip，避免两层浮层叠加遮挡。
+  const { clipboard } = useSnapshot(settingsState);
   const [popoverOpen, setPopoverOpen] = useState(false);
 
   const handleShortcutKeyPress = () => {
-    setPopoverOpen((prev) => {
-      return !prev;
-    });
+    setPopoverOpen((prev) => !prev);
   };
 
+  const isSingleClickPaste = clipboard.content.autoPaste === "singleClickPaste";
+
   return (
-    <div className="flex items-center justify-between px-3 py-1">
-      <span className="text-ant-tertiary text-xs">
-        {t("footer.total", { count: total ?? 0 })}
-      </span>
+    <div className="slpaste-footer flex items-center justify-between gap-2 px-3 py-1">
+      <div className="flex min-w-0 items-center gap-2 overflow-hidden text-ant-tertiary text-xs">
+        <span className="shrink-0 font-medium">
+          {t("footer.total", { count: total ?? 0 })}
+        </span>
+        <span className="truncate opacity-80">
+          {t(isSingleClickPaste ? "footer.instantHint" : "footer.editHint")}
+        </span>
+      </div>
 
       <Popover
         content={<ShortcutList />}

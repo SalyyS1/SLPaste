@@ -7,6 +7,7 @@ export const TAURI_EVENT = {
   CLIPBOARD_GROUPS_UPDATED: "clipboard-groups://updated",
   CLIPBOARD_MENU_ACTION: "clipboard://menu-action",
   CLIPBOARD_UPDATED: "clipboard://updated",
+  CLIPBOARD_WATCHER_PAUSED: "clipboard://watcher-paused",
   CONTEXT_MENU_SHOW: "context-menu://show",
   CONTEXT_SUBMENU_SHOW: "context-submenu://show",
   KEYBOARD_NAV: "keyboard://nav",

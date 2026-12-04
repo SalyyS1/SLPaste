@@ -31,7 +31,9 @@ fn ctrl_shortcut_key(vk: u32) -> Option<String> {
     match vk as i32 {
         0x43 => Some("c".to_string()),
         0x44 => Some("d".to_string()),
+        0x45 => Some("e".to_string()),
         0x46 => Some("f".to_string()),
+        0x49 => Some("i".to_string()),
         0x4B => Some("k".to_string()),
         0x4D => Some("m".to_string()),
         0x4E => Some("n".to_string()),

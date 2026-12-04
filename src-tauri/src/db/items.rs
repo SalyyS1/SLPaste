@@ -235,6 +235,40 @@ pub async fn update_item_note(pool: &SqlitePool, id: &str, note: Option<&str>) -
     Ok(())
 }
 
+/// Update editable text content and recomputed metadata (trigger syncs FTS5 automatically).
+#[allow(clippy::too_many_arguments)]
+pub async fn update_item_text_content(
+    pool: &SqlitePool,
+    id: &str,
+    content: &str,
+    content_hash: &str,
+    search_text: Option<&str>,
+    summary: Option<&str>,
+    sub_kind: Option<ClipboardSubKind>,
+    size: i64,
+    is_sensitive: bool,
+) -> Result<()> {
+    sqlx::query(
+        "UPDATE clipboard_items
+         SET content = ?, content_hash = ?, search_text = ?, summary = ?, sub_kind = ?,
+             size = ?, is_sensitive = ?, updated_at = ?
+         WHERE id = ? AND kind = 'text'",
+    )
+    .bind(content)
+    .bind(content_hash)
+    .bind(search_text)
+    .bind(summary)
+    .bind(sub_kind)
+    .bind(size)
+    .bind(is_sensitive)
+    .bind(Utc::now())
+    .bind(id)
+    .execute(pool)
+    .await
+    .context("failed to update clipboard item text content")?;
+    Ok(())
+}
+
 /// 更新条目所属分组；不刷新 `updated_at`，避免污染最近使用排序。
 pub async fn update_item_group(pool: &SqlitePool, id: &str, group_id: Option<&str>) -> Result<()> {
     sqlx::query("UPDATE clipboard_items SET group_id = ? WHERE id = ?")

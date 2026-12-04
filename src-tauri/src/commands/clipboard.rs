@@ -11,13 +11,15 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 use crate::clipboard::{
-    add_app_from_path, build_item_with_settings, delete_unreferenced_apps, detect_frontmost,
-    materialize_source, persist_and_notify, refresh_running_apps, sanitize_css_color, AppIconStore,
-    AppsRegistry, ClipboardReader, FileIconStore, ImageStore, WritebackGuard,
+    add_app_from_path, build_item_with_settings, contains_secret, delete_unreferenced_apps,
+    detect_frontmost, detect_text_sub_kind, materialize_source, persist_and_notify,
+    refresh_running_apps, sanitize_css_color, AppIconStore, AppsRegistry, ClipboardReader,
+    FileIconStore, ImageStore, WatcherPause, WritebackGuard, SUMMARY_MAX_CHARS,
 };
 use crate::core::{AppError, Result};
 use crate::db::items::{
-    clear_items, find_item_by_id, find_item_for_list_by_id, increment_item_use_count,
+    clear_items, content_hash, find_item_by_id, find_item_for_list_by_id,
+    increment_item_use_count, insert_item, update_item_text_content,
 };
 use crate::db::models::{
     ClipboardAction, ClipboardApp, ClipboardGroup, ClipboardItem, ClipboardItemPage,
@@ -424,11 +426,13 @@ pub async fn paste_clipboard_item(
     mark_item_reused_if_enabled(&app, &pool, &id, item.kind).await?;
 
     if window::is_clipboard_window_pinned() {
-        // 固定时窗口保持可见：macOS 上 panel 仍是 key window 会吞掉 ⌘V，需先 resign key
-        // 让键焦点回到前台 App 的窗口；Windows 剪贴板窗口 focusable=false，无需处理。
         #[cfg(target_os = "macos")]
         if let Err(err) = window::macos::resign_clipboard_panel_key(&app) {
             log::warn!("resign clipboard panel key before paste failed: {err:?}");
+        }
+        #[cfg(target_os = "windows")]
+        if let Err(err) = window::prepare_target_focus_for_paste(&app) {
+            log::warn!("restore target focus before pinned paste failed: {err:?}");
         }
     } else if let Err(err) = window::hide_window(&app, CLIPBOARD_WINDOW_LABEL) {
         log::warn!("hide clipboard window before paste failed: {err:?}");
@@ -784,7 +788,7 @@ fn compute_available_actions(item: &ClipboardItem) -> Vec<ClipboardAction> {
 fn default_saved_image_file_name(item: &ClipboardItem) -> String {
     let local = item.created_at.with_timezone(&Local);
 
-    format!("EcoPaste-image-{}.png", local.format("%Y%m%d-%H%M%S"))
+    format!("SLPaste-image-{}.png", local.format("%Y%m%d-%H%M%S"))
 }
 
 /// 保存文件对话框会短暂转移焦点；期间暂停剪贴板窗口失焦/外部点击自动隐藏。
@@ -1396,6 +1400,166 @@ pub async fn clear_clipboard_items(
 pub struct UpdateNoteResult {
     pub note: Option<String>,
     pub auto_favorited: bool,
+}
+
+#[tauri::command]
+pub async fn get_clipboard_item_full_text(
+    db: State<'_, DatabaseState>,
+    id: String,
+) -> Result<String> {
+    let pool = db.pool().await;
+    let item = find_item_by_id(&pool, &id)
+        .await?
+        .ok_or_else(|| AppError::Clipboard(format!("clipboard item not found: {id}")))?;
+    if item.kind != ClipboardKind::Text {
+        return Err(AppError::Clipboard("only text items can be edited".to_owned()));
+    }
+    let text = match item.sub_kind {
+        Some(ClipboardSubKind::Html | ClipboardSubKind::Rtf) => {
+            item.search_text.unwrap_or(item.content)
+        }
+        _ => item.content,
+    };
+    Ok(text)
+}
+
+#[tauri::command]
+pub async fn update_clipboard_item_text(
+    app: AppHandle,
+    db: State<'_, DatabaseState>,
+    id: String,
+    content: String,
+) -> Result<()> {
+    let trimmed = content.trim();
+    if trimmed.is_empty() {
+        return Err(AppError::Clipboard("text content cannot be empty".to_owned()));
+    }
+    let pool = db.pool().await;
+    let summary: String = trimmed.chars().take(SUMMARY_MAX_CHARS).collect();
+    let hash = content_hash(ClipboardKind::Text, &content);
+    let sub_kind = detect_text_sub_kind(&content);
+    let sensitive = contains_secret(&content);
+    let size = content.len() as i64;
+
+    update_item_text_content(
+        &pool,
+        &id,
+        &content,
+        &hash,
+        Some(trimmed),
+        Some(&summary),
+        sub_kind,
+        size,
+        sensitive,
+    )
+    .await?;
+
+    if let Err(err) = app.emit(
+        CLIPBOARD_UPDATED_EVENT,
+        serde_json::json!({
+            "id": id,
+            "kind": ClipboardKind::Text,
+            "deduplicated": true,
+        }),
+    ) {
+        log::warn!("emit {CLIPBOARD_UPDATED_EVENT} after text edit failed: {err}");
+    }
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn create_clipboard_text_item(
+    app: AppHandle,
+    db: State<'_, DatabaseState>,
+    content: String,
+    note: Option<String>,
+    group_id: Option<String>,
+    is_favorite: bool,
+    is_pinned: bool,
+) -> Result<String> {
+    let trimmed = content.trim();
+    if trimmed.is_empty() {
+        return Err(AppError::Clipboard("snippet content cannot be empty".to_owned()));
+    }
+    let pool = db.pool().await;
+    let now = Utc::now();
+    let id = uuid::Uuid::new_v4().to_string();
+    let summary: String = trimmed.chars().take(SUMMARY_MAX_CHARS).collect();
+    let normalized_note = note.as_deref().and_then(|s| {
+        let t = s.trim();
+        if t.is_empty() {
+            None
+        } else {
+            Some(t.to_owned())
+        }
+    });
+    let platform = if cfg!(target_os = "macos") {
+        Platform::Macos
+    } else {
+        Platform::Windows
+    };
+    let item = ClipboardItem {
+        id: id.clone(),
+        kind: ClipboardKind::Text,
+        sub_kind: detect_text_sub_kind(&content),
+        group_id,
+        source_app_id: None,
+        content_hash: content_hash(ClipboardKind::Text, &content),
+        search_text: Some(trimmed.to_owned()),
+        summary: Some(summary),
+        file_types: None,
+        size: Some(content.len() as i64),
+        width: None,
+        height: None,
+        use_count: 1,
+        is_favorite,
+        is_pinned,
+        is_sensitive: contains_secret(&content),
+        platform,
+        note: normalized_note,
+        created_at: now,
+        updated_at: now,
+        content,
+        source_app_name: None,
+        source_app_icon_file: None,
+        source_app_icon_path: None,
+        image_thumbnail_path: None,
+        file_entries: None,
+        files_preview_kind: None,
+        available_actions: Vec::new(),
+        color_preview: None,
+        display_created_at: String::new(),
+    };
+    insert_item(&pool, &item).await?;
+
+    if let Err(err) = app.emit(
+        CLIPBOARD_UPDATED_EVENT,
+        serde_json::json!({
+            "id": id,
+            "kind": ClipboardKind::Text,
+            "deduplicated": false,
+        }),
+    ) {
+        log::warn!("emit {CLIPBOARD_UPDATED_EVENT} after create snippet failed: {err}");
+    }
+    Ok(id)
+}
+
+#[tauri::command]
+pub async fn get_clipboard_watcher_paused(app: AppHandle) -> bool {
+    app.try_state::<WatcherPause>()
+        .map(|p| p.is_paused())
+        .unwrap_or(false)
+}
+
+#[tauri::command]
+pub async fn set_clipboard_watcher_paused(app: AppHandle, paused: bool) -> Result<bool> {
+    if let Some(state) = app.try_state::<WatcherPause>() {
+        state.set_paused(paused);
+        let _ = crate::tray::rebuild_menu(&app);
+        let _ = app.emit("clipboard://watcher-paused", paused);
+    }
+    Ok(paused)
 }
 
 /// 写入备注；`note` 由 Rust 统一 trim + 空串归一化为 NULL。

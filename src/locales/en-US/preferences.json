@@ -213,9 +213,11 @@
           "title": "Maximum Text Lines"
         },
         "theme": {
-          "description": "Use light mode, dark mode, or follow the system appearance.",
+          "description": "Choose Crystal Aqua (Light / Dark), classic Light / Dark, or follow the system appearance.",
           "options": {
-            "auto": "Follow system",
+            "aqua": "Aqua Light",
+            "aquaDark": "Aqua Dark",
+            "auto": "System",
             "dark": "Dark",
             "light": "Light"
           },

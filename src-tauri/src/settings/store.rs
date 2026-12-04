@@ -15,7 +15,7 @@ use tauri::AppHandle;
 use crate::core::{AppError, Result};
 
 use super::model::{
-    Language, Settings, WINDOW_OPEN_GROUP_PREFIX, WINDOW_OPEN_SELECTION_ALL,
+    AutoPaste, Language, Settings, Theme, WINDOW_OPEN_GROUP_PREFIX, WINDOW_OPEN_SELECTION_ALL,
     WINDOW_OPEN_SELECTION_PRESERVE,
 };
 
@@ -34,9 +34,15 @@ impl SettingsStore {
         let path = dir.join(FILENAME);
 
         let current = match load_from_disk(&path) {
-            Some(settings) => settings,
+            Some(mut settings) => {
+                if migrate_v13_aqua_instant_defaults(&mut settings) {
+                    if let Err(err) = write_atomic(&path, &settings) {
+                        log::warn!("persist v1.3 migrated settings failed: {err}");
+                    }
+                }
+                settings
+            }
             None => {
-                // 真·首次启动：用系统 locale 推导默认语言并落盘，之后所有读取都走常规分支。
                 let settings = default_settings_with_system_locale();
                 if let Err(err) = write_atomic(&path, &settings) {
                     log::warn!("persist first-run settings failed: {err}");
@@ -113,7 +119,12 @@ impl SettingsStore {
         fs::create_dir_all(&dir).with_context(|| format!("failed to create dir at {dir:?}"))?;
         let path = dir.join(FILENAME);
         let current = match load_from_disk(&path) {
-            Some(settings) => settings,
+            Some(mut settings) => {
+                if migrate_v13_aqua_instant_defaults(&mut settings) {
+                    let _ = write_atomic(&path, &settings);
+                }
+                settings
+            }
             None => {
                 let settings = default_settings_with_system_locale();
                 write_atomic(&path, &settings)?;
@@ -131,9 +142,21 @@ impl SettingsStore {
     }
 }
 
+fn migrate_v13_aqua_instant_defaults(settings: &mut Settings) -> bool {
+    if settings.general.v13_aqua_instant_migrated {
+        return false;
+    }
+    settings.shortcuts.win_v = true;
+    settings.clipboard.content.auto_paste = AutoPaste::SingleClickPaste;
+    settings.appearance.theme = Theme::Aqua;
+    settings.general.v13_aqua_instant_migrated = true;
+    true
+}
+
 /// 生成默认设置，并沿用首次启动的系统语言推导规则。
 fn default_settings_with_system_locale() -> Settings {
     let mut settings = Settings::default();
+    settings.general.v13_aqua_instant_migrated = true;
     if let Some(tag) = tauri_plugin_os::locale() {
         settings.appearance.language = Language::from_system_locale(&tag);
         log::info!(

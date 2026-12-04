@@ -1,11 +1,13 @@
 import { useDebounceFn } from "ahooks";
 import type { MenuProps } from "antd";
 import type { ChangeEvent, FC } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSnapshot } from "valtio";
 import {
   clearClipboardItems,
+  getClipboardWatcherPaused,
+  setClipboardWatcherPaused,
   setClipboardWindowPinned,
   showWindow,
 } from "@/commands";
@@ -22,6 +24,7 @@ import { useTauriListen } from "@/hooks/useTauriListen";
 import { clipboardViewState } from "@/stores/clipboardView";
 import { settingsState, updateSettings } from "@/stores/settings";
 import { formatShortcutDisplay } from "@/utils/shortcut";
+import NewSnippetModal from "./NewSnippetModal";
 import SearchInput from "./SearchInput";
 
 interface WindowVisibilityPayload {
@@ -41,7 +44,19 @@ const Header: FC = () => {
   const { t } = useTranslation("clipboard");
   const settings = useSnapshot(settingsState);
   const [pinned, setPinned] = useState(false);
+  const [watcherPaused, setWatcherPaused] = useState(false);
+  const [snippetModalOpen, setSnippetModalOpen] = useState(false);
   const [searchBlurToken, setSearchBlurToken] = useState(0);
+
+  useEffect(() => {
+    getClipboardWatcherPaused()
+      .then((paused) => setWatcherPaused(paused))
+      .catch(() => {});
+  }, []);
+
+  useTauriListen<boolean>(TAURI_EVENT.CLIPBOARD_WATCHER_PAUSED, (event) => {
+    setWatcherPaused(Boolean(event.payload));
+  });
   const [searchClearToken, setSearchClearToken] = useState(0);
   const [searchFocusToken, setSearchFocusToken] = useState(0);
 
@@ -80,6 +95,18 @@ const Header: FC = () => {
   const handleToggleLanguage = async () => {
     const next = settings.appearance.language === "vi-VN" ? "en-US" : "vi-VN";
     await updateSettings({ appearance: { language: next } });
+  };
+
+  const handleToggleAquaTheme = async () => {
+    const current = settings.appearance.theme;
+    const next = current === "aqua" ? "aquaDark" : "aqua";
+    await updateSettings({ appearance: { theme: next } });
+  };
+
+  const handleTogglePause = async () => {
+    const next = !watcherPaused;
+    const result = await setClipboardWatcherPaused(next);
+    setWatcherPaused(result);
   };
 
   const handleTogglePinned = async () => {
@@ -184,77 +211,134 @@ const Header: FC = () => {
   ];
 
   return (
-    <div
-      className="flex items-center justify-between p-3 pb-2"
-      data-tauri-drag-region
-    >
-      <img alt={t("header.logoAlt")} className="size-5" src="/logo.png" />
+    <>
+      <div
+        className="slpaste-header flex items-center justify-between gap-1.5 p-3 pb-2"
+        data-tauri-drag-region
+      >
+        <img alt={t("header.logoAlt")} className="size-5 shrink-0 rounded-1" src="/logo.png" />
 
-      <div className="flex items-center gap-1">
-        <SearchInput
-          allowClear
-          blurToken={searchBlurToken}
-          className="w-40"
-          clearToken={searchClearToken}
-          focusToken={searchFocusToken}
-          onChange={handleKeywordChange}
-          placeholder={t("header.searchPlaceholder")}
-          size="small"
-        />
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-0.5">
+          <SearchInput
+            allowClear
+            blurToken={searchBlurToken}
+            className="min-w-0 flex-1"
+            clearToken={searchClearToken}
+            focusToken={searchFocusToken}
+            onChange={handleKeywordChange}
+            placeholder={t("header.searchPlaceholder")}
+            size="small"
+          />
 
-        <Tooltip title={settings.appearance.language === "vi-VN" ? "Switch to English" : "Chuyển sang Tiếng Việt"}>
-          <button
-            className="slpaste-lang-pill"
-            onClick={handleToggleLanguage}
-            type="button"
+          <Tooltip title={t("header.newSnippet")}>
+            <CustomIconButton
+              icon={
+                <KeyHint
+                  hintKey="I"
+                  iconName="i-lucide:plus"
+                  onKeyPress={() => setSnippetModalOpen(true)}
+                />
+              }
+              onClick={() => setSnippetModalOpen(true)}
+              size="small"
+              type="text"
+            />
+          </Tooltip>
+
+          <Tooltip title={t(watcherPaused ? "header.resumeCapture" : "header.pauseCapture")}>
+            <CustomIconButton
+              icon={
+                <i
+                  className={
+                    watcherPaused
+                      ? "i-lucide:shield-off text-base text-amber-500"
+                      : "i-lucide:shield-check text-base"
+                  }
+                />
+              }
+              onClick={handleTogglePause}
+              size="small"
+              type={watcherPaused ? "primary" : "text"}
+            />
+          </Tooltip>
+
+          <Tooltip title={t("header.toggleAquaTheme")}>
+            <CustomIconButton
+              icon={
+                <i
+                  className={
+                    settings.appearance.theme === "aquaDark" ||
+                    settings.appearance.theme === "dark"
+                      ? "i-lucide:sun text-base text-cyan-400"
+                      : "i-lucide:droplets text-base text-cyan-600"
+                  }
+                />
+              }
+              onClick={handleToggleAquaTheme}
+              size="small"
+              type="text"
+            />
+          </Tooltip>
+
+          <Tooltip title={settings.appearance.language === "vi-VN" ? "Switch to English" : "Chuyển sang Tiếng Việt"}>
+            <button
+              className="slpaste-lang-pill"
+              onClick={handleToggleLanguage}
+              type="button"
+            >
+              {settings.appearance.language === "vi-VN" ? "VI" : settings.appearance.language === "en-US" ? "EN" : "ZH"}
+            </button>
+          </Tooltip>
+
+          <Tooltip title={t(pinned ? "header.unpin" : "header.pin")}>
+            <CustomIconButton
+              icon={
+                <KeyHint
+                  hintKey="P"
+                  iconName="i-lets-icons:pin"
+                  onKeyPress={handleTogglePinned}
+                />
+              }
+              onClick={handleTogglePinned}
+              size="small"
+              type={pinned ? "primary" : "text"}
+            />
+          </Tooltip>
+
+          <Tooltip title={t("header.openPreference")}>
+            <CustomIconButton
+              icon={<i className="i-lucide:settings text-base" />}
+              onClick={handleOpenPreference}
+              size="small"
+              type="text"
+            />
+          </Tooltip>
+
+          <Dropdown
+            menu={{ items: moreMenuItems, onClick: handleMoreMenuClick }}
+            tooltip={t("header.moreActions")}
+            trigger={MORE_ACTION_TRIGGER}
           >
-            {settings.appearance.language === "vi-VN" ? "VI" : settings.appearance.language === "en-US" ? "EN" : "ZH"}
-          </button>
-        </Tooltip>
-
-        <Tooltip title={t(pinned ? "header.unpin" : "header.pin")}>
-          <CustomIconButton
-            icon={
-              <KeyHint
-                hintKey="P"
-                iconName="i-lets-icons:pin"
-                onKeyPress={handleTogglePinned}
-              />
-            }
-            onClick={handleTogglePinned}
-            size="small"
-            type={pinned ? "primary" : "text"}
-          />
-        </Tooltip>
-
-        <Tooltip title={t("header.openPreference")}>
-          <CustomIconButton
-            icon={<i className="i-lucide:settings text-base" />}
-            onClick={handleOpenPreference}
-            size="small"
-            type="text"
-          />
-        </Tooltip>
-
-        <Dropdown
-          menu={{ items: moreMenuItems, onClick: handleMoreMenuClick }}
-          tooltip={t("header.moreActions")}
-          trigger={MORE_ACTION_TRIGGER}
-        >
-          <CustomIconButton
-            icon={
-              <KeyHint
-                hintKey=","
-                iconName="i-lets-icons:meatballs-menu"
-                onKeyPress={handleOpenPreference}
-              />
-            }
-            size="small"
-            type="text"
-          />
-        </Dropdown>
+            <CustomIconButton
+              icon={
+                <KeyHint
+                  hintKey=","
+                  iconName="i-lets-icons:meatballs-menu"
+                  onKeyPress={handleOpenPreference}
+                />
+              }
+              size="small"
+              type="text"
+            />
+          </Dropdown>
+        </div>
       </div>
-    </div>
+
+      <NewSnippetModal
+        onClose={() => setSnippetModalOpen(false)}
+        open={snippetModalOpen}
+      />
+    </>
   );
 };
 

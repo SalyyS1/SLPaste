@@ -1,6 +1,6 @@
 [package]
 name = "slpaste"
-version = "1.2.0"
+version = "1.3.0"
 description = "Local-first Windows and macOS clipboard manager with full Vietnamese support."
 authors = ["SalyyS1", "ayangweb"]
 license = "Apache-2.0"

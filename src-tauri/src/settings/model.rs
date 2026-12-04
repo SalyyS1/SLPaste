@@ -25,12 +25,15 @@ pub struct Settings {
 #[serde(default, rename_all = "camelCase")]
 pub struct General {
     pub auto_start: bool,
-    /// Windows: persist the user's intent to run EcoPaste with administrator privileges.
+    /// Windows: persist the user's intent to run SLPaste with administrator privileges.
     pub run_as_admin: bool,
-    /// macOS 菜单栏 / Windows 系统托盘图标。
+    /// macOS menu bar / Windows system tray icon.
     pub tray_icon: bool,
-    /// macOS Dock / Windows 任务栏图标。
+    /// macOS Dock / Windows taskbar icon.
     pub dock_icon: bool,
+    /// One-time v1.3 upgrade marker for Win+V + single-click paste + Aqua defaults.
+    #[serde(default)]
+    pub v13_aqua_instant_migrated: bool,
 }
 
 impl Default for General {
@@ -40,6 +43,7 @@ impl Default for General {
             run_as_admin: false,
             tray_icon: true,
             dock_icon: false,
+            v13_aqua_instant_migrated: false,
         }
     }
 }
@@ -80,16 +84,18 @@ pub struct Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         Self {
-            theme: Theme::Auto,
+            theme: Theme::Aqua,
             language: Language::ViVN,
         }
     }
 }
 
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
+#[serde(rename_all = "camelCase")]
 pub enum Theme {
     #[default]
+    Aqua,
+    AquaDark,
     Auto,
     Light,
     Dark,
@@ -135,7 +141,7 @@ impl Default for Shortcuts {
         Self {
             open_clipboard: "Alt+C".into(),
             open_preference: "Alt+X".into(),
-            win_v: false,
+            win_v: true,
         }
     }
 }
@@ -367,7 +373,7 @@ pub struct Content {
 impl Default for Content {
     fn default() -> Self {
         Self {
-            auto_paste: AutoPaste::DoubleClickPaste,
+            auto_paste: AutoPaste::SingleClickPaste,
             middle_click: MiddleClickAction::Disabled,
             copy_plain: false,
             copy_then_hide_window: false,
@@ -439,10 +445,10 @@ impl Display {
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub enum AutoPaste {
-    /// 点击只选中，不自动执行动作。
+    /// Click only selects, does not paste automatically.
     Disabled,
-    SingleClickPaste,
     #[default]
+    SingleClickPaste,
     DoubleClickPaste,
     SingleClickCopy,
     DoubleClickCopy,

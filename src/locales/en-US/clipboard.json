@@ -23,7 +23,24 @@
     "searchGroupFavorites": "No favorites in \"{{group}}\" match \"{{keyword}}\"",
     "searchHistory": "No records found for \"{{keyword}}\""
   },
+  "edit": {
+    "placeholder": "Edit text content...",
+    "saveAndPaste": "Save & Paste",
+    "saved": "Text updated",
+    "stats": "{{chars}} chars · {{words}} words · {{lines}} lines",
+    "tfJsonMin": "JSON Min",
+    "tfJsonPretty": "JSON Pretty",
+    "tfLower": "lowercase",
+    "tfStripVi": "Strip Accents",
+    "tfTitle": "Title Case",
+    "tfTrim": "Trim Lines",
+    "tfUpper": "UPPERCASE",
+    "title": "Edit & Transform",
+    "transformFailed": "Cannot apply this transform to the current text"
+  },
   "footer": {
+    "editHint": "Shift+Click: Plain · Ctrl+E: Edit",
+    "instantHint": "Click: Paste · Shift+Click: Plain",
     "shortcuts": "Shortcuts",
     "total": "{{count}} items"
   },
@@ -52,12 +69,29 @@
   },
   "header": {
     "clearRecords": "Clear records",
-    "logoAlt": "EcoPaste logo",
+    "logoAlt": "SLPaste logo",
     "moreActions": "More actions",
+    "newSnippet": "New snippet (Ctrl+I)",
     "openPreference": "Preferences",
+    "pauseCapture": "Pause clipboard recording",
+    "pausedBanner": "Clipboard recording paused",
     "pin": "Pin window",
+    "resumeCapture": "Resume clipboard recording",
+    "resumeNow": "Resume",
     "searchPlaceholder": "Search clipboard...",
+    "toggleAquaTheme": "Toggle Aqua Light / Dark theme",
     "unpin": "Unpin"
+  },
+  "snippet": {
+    "contentPlaceholder": "Enter snippet text...",
+    "created": "Snippet saved",
+    "insertDate": "Date",
+    "insertDateTime": "Date & Time",
+    "insertTime": "Time",
+    "markFavorite": "Favorite",
+    "notePlaceholder": "Optional note...",
+    "pinTop": "Pin to top",
+    "title": "New Quick Snippet"
   },
   "note": {
     "placeholder": "Add a note for this item...",

@@ -346,7 +346,7 @@ fn early_run_as_admin_enabled() -> Result<bool> {
     };
 
     let bootstrap = PathBuf::from(base)
-        .join("com.ayangweb.eco-paste")
+        .join("vn.salyyy.slpaste")
         .join(env_dir());
     let data_dir = early_data_dir(&bootstrap)?;
     let settings_path = data_dir.join("config").join(SETTINGS_FILENAME);

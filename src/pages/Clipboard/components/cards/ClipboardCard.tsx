@@ -1,5 +1,5 @@
 import type { DragEvent, FC, MouseEvent, PointerEvent, Ref } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { popupClipboardItemMenu, startDragClipboardItem } from "@/commands";
 import AssetImage from "@/components/AssetImage";
@@ -38,6 +38,8 @@ interface ClipboardCardProps {
   onPointerEnter?: (event: PointerEvent<HTMLDivElement>) => void;
   onPointerLeave?: () => void;
   onPointerMove?: (event: PointerEvent<HTMLDivElement>) => void;
+  onClick?: (event: MouseEvent<HTMLDivElement>) => void;
+  onEditText?: () => void;
   onMouseDown?: (event: MouseEvent<HTMLDivElement>) => void;
   onAuxClick?: (event: MouseEvent<HTMLDivElement>) => void;
   onDoubleClick?: (event: MouseEvent<HTMLDivElement>) => void;
@@ -66,6 +68,8 @@ const ClipboardCard: FC<ClipboardCardProps> = (props) => {
     onPointerEnter,
     onPointerLeave,
     onPointerMove,
+    onClick,
+    onEditText,
     onMouseDown,
     onAuxClick,
     onDoubleClick,
@@ -79,6 +83,7 @@ const ClipboardCard: FC<ClipboardCardProps> = (props) => {
   const { kind, sourceAppId, subKind, sourceAppIconPath, sourceAppName } = item;
   const { t } = useTranslation("clipboard");
   const [hovered, setHovered] = useState(false);
+  const dragStartedRef = useRef(false);
   const typeKey = subKind ?? kind;
   const typeLabel = t(`types.${typeKey}`);
   const body = renderBody(item, isLinkActive, onOpenLink);
@@ -92,16 +97,43 @@ const ClipboardCard: FC<ClipboardCardProps> = (props) => {
     />
   ) : (
     <img
-      alt="EcoPaste"
-      className="pointer-events-none size-4"
+      alt="SLPaste"
+      className="pointer-events-none size-4 rounded-1"
       src={isMac ? "/logo-mac.png" : "/logo.png"}
     />
   );
 
   const handleDragStart = async (event: DragEvent) => {
+    dragStartedRef.current = true;
     event.preventDefault();
 
-    await startDragClipboardItem(item.id);
+    try {
+      await startDragClipboardItem(item.id);
+    } finally {
+      window.setTimeout(() => {
+        dragStartedRef.current = false;
+      }, 150);
+    }
+  };
+
+  const handleCardMouseDown = (event: MouseEvent<HTMLDivElement>) => {
+    dragStartedRef.current = false;
+    onMouseDown?.(event);
+  };
+
+  const handleCardClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (dragStartedRef.current) {
+      dragStartedRef.current = false;
+      return;
+    }
+    const target = event.target;
+    if (
+      target instanceof HTMLElement &&
+      target.closest('button, a, input, textarea, [data-stop-card-click="true"]')
+    ) {
+      return;
+    }
+    onClick?.(event);
   };
 
   const handleContextMenu = async (event: MouseEvent) => {
@@ -138,16 +170,17 @@ const ClipboardCard: FC<ClipboardCardProps> = (props) => {
       className={cn(
         "slpaste-card relative flex flex-col gap-1 overflow-hidden rounded-2.5 border border-ant-border-secondary p-2.5 transition-colors duration-150 ease-out motion-reduce:transition-none",
         {
-          "border-ant-primary bg-ant-blue-1": isSelected,
+          "slpaste-card--selected": isSelected,
           "border-ant-primary bg-ant-container": item.isPinned && !isSelected,
         },
       )}
       draggable
       onAuxClick={onAuxClick}
+      onClick={handleCardClick}
       onContextMenu={handleContextMenu}
       onDoubleClick={onDoubleClick}
       onDragStart={handleDragStart}
-      onMouseDown={onMouseDown}
+      onMouseDown={handleCardMouseDown}
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       onPointerMove={onPointerMove}
@@ -165,16 +198,37 @@ const ClipboardCard: FC<ClipboardCardProps> = (props) => {
             sourceAppIcon
           )}
 
+          {hintKey && hintKey !== "0" ? (
+            <span className="slpaste-keycap">{hintKey}</span>
+          ) : null}
+
           <span className="truncate">{typeLabel}</span>
         </div>
 
-        <ClipboardQuickActions
-          item={item}
-          labels={quickActionLabels}
-          onQuickAction={onQuickAction}
-          quickActions={quickActions}
-          visible={hovered}
-        />
+        <div className="flex items-center gap-0.5">
+          {hovered && item.kind === "text" && onEditText ? (
+            <button
+              className="slpaste-card-edit-btn"
+              data-stop-card-click="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditText();
+              }}
+              title={t("edit.title")}
+              type="button"
+            >
+              <i className="i-lucide:pencil-line text-xs" />
+            </button>
+          ) : null}
+
+          <ClipboardQuickActions
+            item={item}
+            labels={quickActionLabels}
+            onQuickAction={onQuickAction}
+            quickActions={quickActions}
+            visible={hovered}
+          />
+        </div>
       </div>
 
       {item.note ? (
