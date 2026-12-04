@@ -1,0 +1,96 @@
+{
+  "actions": {
+    "close": "Đóng hướng dẫn",
+    "finish": "Bắt đầu sử dụng",
+    "next": "Tiếp tục",
+    "previous": "Quay lại",
+    "skip": "Bỏ qua",
+    "start": "Bắt đầu thiết lập"
+  },
+  "done": {
+    "cards": {
+      "open": {
+        "description": "Nhấn phím tắt (mặc định Alt+C) để mở cửa sổ clipboard bất cứ lúc nào.",
+        "title": "Mở nhanh tức thì"
+      },
+      "preferences": {
+        "description": "Thay đổi phím tắt, ứng dụng loại trừ và giao diện trong Cài đặt bất kỳ lúc nào.",
+        "title": "Tùy biến linh hoạt"
+      },
+      "search": {
+        "description": "Tìm lại nhanh mọi nội dung đã sao chép theo từ khóa tiếng Việt, loại hoặc ứng dụng nguồn.",
+        "title": "Tìm kiếm siêu tốc"
+      }
+    },
+    "description": "Thiết lập cơ bản đã xong. Bạn có thể bắt đầu lưu, tìm kiếm và dán lại nội dung nhanh chóng.",
+    "logoAlt": "Biểu tượng SLPaste",
+    "title": "Sẵn sàng dùng SLPaste"
+  },
+  "ignoreApps": {
+    "description": "Chọn những ứng dụng không muốn lưu lịch sử clipboard (như trình quản lý mật khẩu hoặc ví bảo mật). Các ứng dụng ở cột bên phải sẽ bị bỏ qua.",
+    "title": "Ứng dụng bỏ qua"
+  },
+  "legacyImport": {
+    "cardDescription": "SLPaste chỉ quét thư mục dữ liệu EcoPaste cũ ở chế độ chỉ đọc và không tự ý chỉnh sửa dữ liệu gốc của bạn.",
+    "cardTitle": "Phát hiện dữ liệu cũ",
+    "description": "Chọn loại dữ liệu muốn nhập từ bản cũ: mục thường, mục yêu thích hoặc cả hai.",
+    "detecting": "Đang quét dữ liệu cũ...",
+    "emptyDescription": "Không tìm thấy dữ liệu bản cũ",
+    "importAction": "Nhập dữ liệu",
+    "importSectionTitle": "Chọn nội dung cần nhập",
+    "importSummary": "Đã nhập {{imported}}, bỏ qua {{skipped}}; mục thường {{normal}}, yêu thích {{favorite}}.",
+    "noImportableNote": "Tìm thấy thư mục cũ nhưng không có cơ sở dữ liệu lịch sử hợp lệ để nhập. Chi tiết đã được ghi vào tệp nhật ký.",
+    "refresh": "Quét lại",
+    "safeNote": "Quá trình nhập chỉ đọc đúng các loại mục bạn đã chọn.",
+    "summary": {
+      "compactItems": "{{count}} mục có thể nhập",
+      "detected": "Kết quả quét",
+      "detectedValue": "Đã tìm thấy dữ liệu cũ",
+      "importable": "Số mục hợp lệ",
+      "itemUnit": "mục"
+    },
+    "title": "Dữ liệu cũ",
+    "types": {
+      "favorite": "Mục yêu thích",
+      "normal": "Mục thông thường"
+    }
+  },
+  "permissions": {
+    "description": {
+      "macos": "Trên macOS, SLPaste cần quyền Trợ năng (Accessibility) và Toàn quyền ổ đĩa để tự động dán.",
+      "windows": "Trên Windows, chế độ Quản trị (Admin) chỉ cần thiết nếu bạn muốn dán vào các cửa sổ hệ thống đang chạy quyền cao."
+    },
+    "title": "Quyền hệ thống"
+  },
+  "shortcuts": {
+    "description": "Thiết lập phím tắt mở nhanh clipboard. Bạn luôn có thể đổi lại trong Cài đặt.",
+    "title": "Phím tắt"
+  },
+  "steps": {
+    "done": "Hoàn tất",
+    "ignoreApps": "Ứng dụng bỏ qua",
+    "legacyImport": "Dữ liệu cũ",
+    "permissions": "Quyền hệ thống",
+    "shortcuts": "Phím tắt",
+    "welcome": "Chào mừng"
+  },
+  "welcome": {
+    "description": "Trình quản lý clipboard cục bộ viết bằng Rust và Tauri 2: tìm kiếm, phân nhóm và dán lại nội dung nhanh chóng, không quảng cáo.",
+    "features": {
+      "capture": {
+        "description": "Tự động lưu văn bản, hình ảnh, mã màu, liên kết và tệp tin đã sao chép.",
+        "title": "Tự động lưu trữ"
+      },
+      "reuse": {
+        "description": "Dùng phím tắt, xem trước bằng phím Space và thao tác 1 chạm để dán lại ngay.",
+        "title": "Tái sử dụng nhanh"
+      },
+      "search": {
+        "description": "Tìm lại lịch sử theo từ khóa tiếng Việt, loại tệp hoặc nhóm phân loại.",
+        "title": "Tìm kiếm tức thì"
+      }
+    },
+    "logoAlt": "Biểu tượng SLPaste",
+    "title": "Chào mừng đến với SLPaste"
+  }
+}

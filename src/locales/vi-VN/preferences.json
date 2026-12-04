@@ -1,0 +1,686 @@
+{
+  "about": {
+    "checkUpdates": "Kiểm tra cập nhật",
+    "sponsor": "Ủng hộ dự án",
+    "sponsorHint": "Nếu SLPaste giúp ích cho công việc của bạn, hãy tặng sao trên GitHub.",
+    "sponsorQrAlt": "Mã QR ủng hộ"
+  },
+  "backup": {
+    "export": {
+      "confirmPassword": "Xác nhận mật khẩu",
+      "confirmRequired": "Nhập lại mật khẩu sao lưu",
+      "encryptedHint": "Bản sao lưu sẽ được mã hóa bằng mật khẩu này. SLPaste không lưu mật khẩu; nếu quên bạn sẽ không thể khôi phục.",
+      "modeEncrypted": "Sao lưu mã hóa (Khuyên dùng)",
+      "modePlain": "Sao lưu không mã hóa",
+      "ok": "Chọn vị trí lưu",
+      "okReadConfirm": "Đọc cảnh báo và xác nhận",
+      "okReadCountdown": "Đọc và xác nhận ({{seconds}}s)",
+      "password": "Mật khẩu sao lưu",
+      "passwordMin": "Mật khẩu sao lưu phải có ít nhất 8 ký tự",
+      "passwordMismatch": "Hai mật khẩu không khớp nhau",
+      "passwordRequired": "Vui lòng nhập mật khẩu sao lưu",
+      "plainConfirm": "Tôi đã đọc cảnh báo và xác nhận xuất bản sao lưu không mã hóa",
+      "plainConfirmRequired": "Vui lòng xác nhận rủi ro sao lưu không mã hóa",
+      "plainWarning": "Bất kỳ ai có tệp này đều có thể đọc trực tiếp toàn bộ nội dung sao lưu.",
+      "plainWarningTitle": "Bản sao lưu không được bảo vệ bằng mật khẩu",
+      "title": "Xuất bản sao lưu SLPaste"
+    },
+    "fileFilter": "Bản sao lưu SLPaste / EcoPaste",
+    "import": {
+      "fileFallback": "Tệp sao lưu SLPaste",
+      "ok": "Nhập",
+      "overwriteConfirm": "Tôi đã đọc cảnh báo và xác nhận ghi đè dữ liệu hiện tại",
+      "overwriteConfirmRequired": "Vui lòng xác nhận rủi ro khi nhập ghi đè",
+      "overwriteOkConfirm": "Đọc cảnh báo và xác nhận",
+      "overwriteOkCountdown": "Đọc và xác nhận ({{seconds}}s)",
+      "overwriteWarning": "Nhập ghi đè sẽ thay thế ngay lập tức dữ liệu hiện tại. Nhập gộp an toàn hơn cho sử dụng hằng ngày; chỉ dùng ghi đè khi bạn muốn bản sao lưu thay thế hoàn toàn.",
+      "password": "Mật khẩu sao lưu",
+      "passwordRequired": "Vui lòng nhập mật khẩu sao lưu",
+      "pickTitle": "Chọn tệp sao lưu SLPaste / EcoPaste",
+      "strategy": "Chế độ nhập",
+      "strategyMerge": "Nhập gộp (Giữ dữ liệu cũ)",
+      "strategyOverwrite": "Nhập ghi đè (Thay thế toàn bộ)",
+      "title": "Nhập bản sao lưu SLPaste",
+      "typeEncrypted": "Bản sao lưu đã mã hóa, cần nhập mật khẩu",
+      "typePlain": "Bản sao lưu không mã hóa"
+    },
+    "received": {
+      "encrypted": "Đã nhận diện bản sao lưu mã hóa. Vui lòng nhập mật khẩu để khôi phục.",
+      "plain": "Đã nhận diện bản sao lưu không mã hóa."
+    }
+  },
+  "schema": {
+    "captureKinds": {
+      "files": "Tệp tin và thư mục",
+      "html": "Nội dung HTML",
+      "image": "Hình ảnh",
+      "rtf": "Nội dung RTF",
+      "text": "Văn bản thuần"
+    },
+    "numberSuffixes": {
+      "files": "tệp",
+      "gb": "GB",
+      "hours": "giờ",
+      "items": "mục",
+      "lines": "dòng",
+      "mb": "MB",
+      "px": "px",
+      "seconds": "giây"
+    },
+    "retentionUnits": {
+      "days": "Ngày",
+      "hours": "Giờ",
+      "months": "Tháng",
+      "weeks": "Tuần"
+    },
+    "sections": {
+      "about": {
+        "title": "Thông tin ứng dụng"
+      },
+      "actions": {
+        "title": "Thao tác nhanh"
+      },
+      "appearance": {
+        "title": "Giao diện & Ngôn ngữ"
+      },
+      "backup": {
+        "description": "Xuất hoặc nhập gói sao lưu dữ liệu lịch sử.",
+        "title": "Sao lưu & Di chuyển"
+      },
+      "capture": {
+        "title": "Loại nội dung ghi nhận"
+      },
+      "control": {
+        "title": "Tích hợp hệ thống"
+      },
+      "copy": {
+        "title": "Phản hồi khi sao chép"
+      },
+      "diagnostics": {
+        "title": "Chẩn đoán"
+      },
+      "globalShortcuts": {
+        "title": "Phím tắt toàn cục"
+      },
+      "groups": {
+        "title": "Quản lý nhóm"
+      },
+      "history": {
+        "title": "Lưu trữ & Tự động dọn"
+      },
+      "localData": {
+        "title": "Vị trí lưu dữ liệu"
+      },
+      "organizing": {
+        "title": "Yêu thích & Ghi chú"
+      },
+      "paste": {
+        "title": "Hành vi khi dán"
+      },
+      "permissions": {
+        "title": "Quyền hệ thống"
+      },
+      "preview": {
+        "title": "Xem trước nội dung"
+      },
+      "search": {
+        "title": "Tìm kiếm & Sắp xếp"
+      },
+      "sensitive": {
+        "title": "Bảo mật riêng tư"
+      },
+      "source": {
+        "title": "Lọc theo ứng dụng"
+      },
+      "updates": {
+        "title": "Cập nhật"
+      },
+      "window": {
+        "title": "Cửa sổ Clipboard"
+      }
+    },
+    "settings": {
+      "about": {
+        "checkUpdates": {
+          "controlLabel": "Kiểm tra",
+          "description": "Kiểm tra phiên bản mới nhất trên GitHub Releases.",
+          "title": "Kiểm tra cập nhật"
+        },
+        "github": {
+          "controlLabel": "Mở",
+          "title": "GitHub"
+        },
+        "sponsor": {
+          "description": "Nếu SLPaste hữu ích cho công việc của bạn, hãy ủng hộ dự án.",
+          "title": "Ủng hộ"
+        }
+      },
+      "actions": {
+        "deleteConfirm": {
+          "description": "Hỏi xác nhận trước khi xóa mục lịch sử thông thường. Mục yêu thích và mục đã ghim có tùy chọn riêng.",
+          "title": "Xác nhận khi xóa mục thường"
+        },
+        "deleteFavoriteConfirm": {
+          "description": "Hỏi xác nhận trước khi xóa mục yêu thích để tránh mất nội dung quan trọng.",
+          "title": "Xác nhận khi xóa mục yêu thích"
+        },
+        "deleteFavoriteItems": {
+          "description": "Khi tắt, mục yêu thích sẽ ẩn nút xóa và bỏ qua phím tắt xóa.",
+          "title": "Cho phép xóa mục yêu thích"
+        },
+        "deleteFavoriteItemsOnlyInFavoriteGroup": {
+          "description": "Khi bật, mục yêu thích chỉ hiện nút xóa khi đang xem trong tab Yêu thích.",
+          "title": "Chỉ xóa mục yêu thích trong tab Yêu thích"
+        },
+        "deletePinnedConfirm": {
+          "description": "Hỏi xác nhận trước khi xóa mục đã ghim để tránh mất nội dung quan trọng.",
+          "title": "Xác nhận khi xóa mục đã ghim"
+        },
+        "deletePinnedItems": {
+          "description": "Khi tắt, mục đã ghim sẽ ẩn nút xóa và bỏ qua phím tắt xóa.",
+          "title": "Cho phép xóa mục đã ghim"
+        },
+        "visible": {
+          "controlLabel": "Tùy chỉnh",
+          "description": "Chọn các nút thao tác nhanh hiển thị khi di chuột qua từng thẻ.",
+          "title": "Nút thao tác nhanh hiển thị"
+        }
+      },
+      "appearance": {
+        "fileMaxCount": {
+          "description": "Giới hạn số lượng tệp hiển thị trên mỗi thẻ danh sách tệp.",
+          "title": "Số tệp tối đa trên thẻ"
+        },
+        "imageMaxHeight": {
+          "description": "Giới hạn chiều cao ảnh thu nhỏ hiển thị trong danh sách.",
+          "title": "Chiều cao tối đa của ảnh"
+        },
+        "language": {
+          "description": "Chuyển đổi ngôn ngữ hiển thị của giao diện SLPaste.",
+          "options": {
+            "en-US": "English",
+            "vi-VN": "Tiếng Việt",
+            "zh-CN": "简体中文"
+          },
+          "title": "Ngôn ngữ"
+        },
+        "showOriginalPreview": {
+          "description": "Mục có ghi chú sẽ hiển thị ghi chú mặc định và tự hé lộ nội dung gốc khi di chuột vào.",
+          "title": "Hiện nội dung gốc khi di chuột"
+        },
+        "textMaxLines": {
+          "description": "Giới hạn số dòng văn bản hiển thị trên mỗi thẻ.",
+          "title": "Số dòng văn bản tối đa"
+        },
+        "theme": {
+          "description": "Chọn giao diện Sáng, Tối hoặc tự động theo hệ điều hành.",
+          "options": {
+            "auto": "Theo hệ thống",
+            "dark": "Tối",
+            "light": "Sáng"
+          },
+          "title": "Giao diện màu"
+        }
+      },
+      "backup": {
+        "exportHistory": {
+          "controlLabel": "Xuất",
+          "description": "Xuất bản sao lưu .ecopastebak, mặc định mã hóa bằng mật khẩu.",
+          "title": "Xuất bản sao lưu"
+        },
+        "importHistory": {
+          "controlLabel": "Nhập",
+          "description": "Nhập tệp sao lưu .ecopastebak với tùy chọn gộp hoặc ghi đè.",
+          "title": "Nhập bản sao lưu"
+        }
+      },
+      "capture": {
+        "files": {
+          "description": "Khi tắt, tệp và thư mục sao chép sẽ không lưu vào lịch sử.",
+          "title": "Tệp tin và thư mục"
+        },
+        "html": {
+          "description": "Khi tắt, văn bản định dạng HTML sẽ không lưu vào lịch sử.",
+          "title": "Nội dung HTML"
+        },
+        "image": {
+          "description": "Khi tắt, hình ảnh sao chép sẽ không lưu vào lịch sử.",
+          "title": "Hình ảnh"
+        },
+        "maxImageMb": {
+          "description": "Hình ảnh lớn hơn mức này sẽ không lưu vào lịch sử. Đặt 0 để không giới hạn.",
+          "title": "Dung lượng ảnh tối đa"
+        },
+        "maxTextMb": {
+          "description": "Văn bản, HTML hoặc RTF lớn hơn mức này sẽ không lưu. Đặt 0 để không giới hạn.",
+          "title": "Dung lượng văn bản tối đa"
+        },
+        "order": {
+          "controlLabel": "Sắp xếp",
+          "description": "Khi clipboard có nhiều định dạng cùng lúc, ưu tiên lưu loại khớp đầu tiên theo thứ tự này.",
+          "title": "Thứ tự ưu tiên ghi nhận"
+        },
+        "rtf": {
+          "description": "Khi tắt, văn bản định dạng RTF sẽ không lưu vào lịch sử.",
+          "title": "Nội dung RTF"
+        },
+        "text": {
+          "description": "Khi tắt, văn bản thuần sao chép sẽ không lưu vào lịch sử.",
+          "title": "Văn bản thuần"
+        }
+      },
+      "control": {
+        "autoStart": {
+          "description": "Tự động mở SLPaste ngầm khi đăng nhập hệ thống.",
+          "macos": {
+            "description": "Tự động mở SLPaste khi đăng nhập macOS.",
+            "title": "Khởi động cùng macOS"
+          },
+          "title": "Khởi động cùng hệ thống",
+          "windows": {
+            "description": "Tự động chạy ngầm SLPaste khi khởi động Windows.",
+            "title": "Khởi động cùng Windows"
+          }
+        },
+        "dockIcon": {
+          "description": "Hiển thị biểu tượng SLPaste trên thanh tác vụ.",
+          "macos": {
+            "description": "Hiển thị biểu tượng SLPaste trên thanh Dock.",
+            "title": "Biểu tượng Dock"
+          },
+          "title": "Biểu tượng thanh tác vụ",
+          "windows": {
+            "description": "Hiển thị biểu tượng SLPaste trên thanh Taskbar.",
+            "title": "Biểu tượng Taskbar"
+          }
+        },
+        "reopenOnboarding": {
+          "controlLabel": "Mở lại",
+          "description": "Xem lại hướng dẫn thiết lập ban đầu mà không làm mất lịch sử hay cài đặt hiện tại.",
+          "title": "Mở lại hướng dẫn khởi đầu"
+        },
+        "trayIcon": {
+          "description": "Hiển thị biểu tượng SLPaste ở khay hệ thống.",
+          "macos": {
+            "description": "Hiển thị biểu tượng SLPaste trên thanh Menu Bar.",
+            "title": "Biểu tượng Menu Bar"
+          },
+          "title": "Biểu tượng khay hệ thống",
+          "windows": {
+            "description": "Hiển thị biểu tượng SLPaste ở khay hệ thống góc phải dưới.",
+            "title": "Biểu tượng khay hệ thống"
+          }
+        }
+      },
+      "copy": {
+        "hideWindow": {
+          "description": "Tự động ẩn cửa sổ clipboard sau khi sao chép một mục.",
+          "title": "Ẩn cửa sổ sau khi sao chép"
+        },
+        "plainDefault": {
+          "description": "Loại bỏ định dạng HTML/RTF và mặc định sao chép dạng văn bản thuần.",
+          "title": "Mặc định sao chép văn bản thuần"
+        },
+        "sound": {
+          "description": "Phát âm báo nhẹ mỗi khi lưu nội dung mới vào lịch sử.",
+          "preview": "Nghe thử",
+          "title": "Âm thanh khi sao chép"
+        },
+        "updateOnReuse": {
+          "description": "Cập nhật thời gian dùng gần nhất và số lần dùng khi sao chép hoặc dán lại mục cũ.",
+          "title": "Cập nhật thứ tự khi tái sử dụng"
+        }
+      },
+      "diagnostics": {
+        "resetPreferences": {
+          "confirmContent": "Thao tác này khôi phục toàn bộ cài đặt về mặc định nhưng vẫn giữ nguyên lịch sử clipboard.",
+          "confirmTitle": "Đặt lại toàn bộ cài đặt?",
+          "controlLabel": "Đặt lại",
+          "description": "Khôi phục toàn bộ tùy chọn về mặc định (không xóa lịch sử).",
+          "title": "Đặt lại tất cả cài đặt"
+        },
+        "windowLifecycle": {
+          "columns": {
+            "generation": "Lượt hiển thị",
+            "label": "Cửa sổ",
+            "locks": "Khóa bảo vệ",
+            "phase": "Trạng thái",
+            "timing": "Thời gian"
+          },
+          "controlLabel": "Xem",
+          "description": "Kiểm tra vòng đời WebView và chế độ tiết kiệm RAM của các cửa sổ phụ.",
+          "durationSeparator": " ",
+          "durationUnits": {
+            "days": "{{count}}ng",
+            "hours": "{{count}}g",
+            "minutes": "{{count}}p",
+            "seconds": "{{count}}s"
+          },
+          "empty": "Chưa có dữ liệu vòng đời cửa sổ",
+          "generationHint": "Tăng thêm 1 mỗi lần cửa sổ chuyển từ ẩn sang hiển thị.",
+          "hiddenFor": "Đã ẩn {{duration}}",
+          "lastActive": "Hoạt động cách đây {{duration}}",
+          "locksHint": "Hiển thị số lượng dirty owners / keepalive leases đang giữ cửa sổ.",
+          "modalTitle": "Vòng đời cửa sổ",
+          "phases": {
+            "created": "Đã tạo",
+            "destroyed": "Đã giải phóng",
+            "destroyPending": "Chờ giải phóng",
+            "dormant": "Ngủ đông",
+            "hiddenWarm": "Ẩn giữ ấm",
+            "notCreated": "Chưa tạo",
+            "ready": "Sẵn sàng",
+            "visible": "Đang hiện"
+          },
+          "title": "Vòng đời cửa sổ",
+          "windows": {
+            "clipboard": "Cửa sổ Clipboard",
+            "contextMenu": "Menu chuột phải",
+            "contextSubmenu": "Menu con chuột phải",
+            "onboarding": "Cửa sổ Chào mừng",
+            "preference": "Cửa sổ Cài đặt",
+            "preview": "Cửa sổ Xem trước",
+            "update": "Cửa sổ Cập nhật"
+          }
+        }
+      },
+      "history": {
+        "cleanupIntervalHours": {
+          "description": "Tự động kiểm tra và dọn lịch sử cũ sau mỗi số giờ chỉ định. Đặt 0 để tắt quét định kỳ.",
+          "title": "Chu kỳ tự động dọn"
+        },
+        "maxCount": {
+          "description": "Khi vượt quá số lượng này, các mục cũ nhất sẽ tự xóa; mục yêu thích và đã ghim luôn được giữ lại. 0 = không giới hạn.",
+          "title": "Số mục lưu tối đa"
+        },
+        "retention": {
+          "description": "Các mục thường cũ hơn khoảng thời gian này sẽ tự xóa; mục yêu thích và đã ghim luôn được giữ lại. 0 = lưu mãi mãi.",
+          "title": "Thời gian lưu giữ"
+        }
+      },
+      "localData": {
+        "cleanCache": {
+          "confirmContent": "Xóa các tệp hình ảnh, ảnh thu nhỏ và biểu tượng không còn được mục lịch sử nào tham chiếu.",
+          "confirmTitle": "Dọn bộ nhớ đệm tài nguyên",
+          "controlLabel": "Dọn đệm",
+          "description": "Xóa tệp ảnh và biểu tượng thừa không còn nằm trong lịch sử.",
+          "title": "Dọn bộ nhớ đệm"
+        },
+        "dataDirectory": {
+          "controlLabel": "Mở",
+          "description": "Mở thư mục chứa cơ sở dữ liệu lịch sử, cài đặt và bộ nhớ đệm.",
+          "title": "Thư mục dữ liệu"
+        },
+        "logDirectory": {
+          "controlLabel": "Mở",
+          "description": "Mở thư mục chứa tệp nhật ký vận hành để tra cứu lỗi khi cần.",
+          "title": "Thư mục nhật ký"
+        }
+      },
+      "organizing": {
+        "autoFavorite": {
+          "description": "Tự động đánh dấu Yêu thích khi bạn thêm ghi chú cho một mục.",
+          "title": "Tự yêu thích khi có ghi chú"
+        },
+        "customGroups": {
+          "controlLabel": "Quản lý",
+          "description": "Thay đổi thứ tự, ẩn/hiện, đổi tên và biểu tượng các nhóm tùy chỉnh.",
+          "title": "Nhóm tùy chỉnh"
+        }
+      },
+      "paste": {
+        "autoPaste": {
+          "description": "Chọn hành động khi bấm chuột trái vào một mục lịch sử.",
+          "options": {
+            "disabled": "Tắt",
+            "doubleClickCopy": "Nhấp đúp để sao chép",
+            "doubleClickPaste": "Nhấp đúp để dán ngay",
+            "singleClickCopy": "Bấm 1 lần để sao chép",
+            "singleClickPaste": "Bấm 1 lần để dán ngay"
+          },
+          "title": "Thao tác chuột trái"
+        },
+        "fileMode": {
+          "description": "Mặc định dán đường dẫn dạng văn bản thay vì dán bản thân tệp tin.",
+          "title": "Mặc định dán đường dẫn tệp"
+        },
+        "middleClick": {
+          "description": "Chọn hành động khi bấm nút chuột giữa vào một mục lịch sử.",
+          "options": {
+            "disabled": "Tắt",
+            "singleClickCopy": "Sao chép",
+            "singleClickCopyPlain": "Sao chép văn bản thuần",
+            "singleClickPaste": "Dán ngay",
+            "singleClickPastePlain": "Dán văn bản thuần"
+          },
+          "title": "Thao tác chuột giữa"
+        },
+        "plainDefault": {
+          "description": "Loại bỏ định dạng HTML/RTF và mặc định dán dạng văn bản thuần.",
+          "title": "Mặc định dán văn bản thuần"
+        }
+      },
+      "permissions": {
+        "accessibility": {
+          "description": "Cần thiết để tự động dán nhanh và điều khiển cửa sổ ổn định.",
+          "title": "Quyền Trợ năng (Accessibility)"
+        },
+        "adminRestartConfirm": {
+          "content": "SLPaste cần khởi động lại với quyền Quản trị viên (Admin) để áp dụng thay đổi. Windows có thể hiện hộp thoại xác nhận UAC.",
+          "ok": "Khởi động lại",
+          "title": "Cần khởi động lại"
+        },
+        "fullDiskAccess": {
+          "description": "Dùng để đọc dữ liệu tệp cục bộ và biểu tượng ứng dụng được bảo vệ.",
+          "title": "Quyền Toàn quyền ổ đĩa"
+        },
+        "runAsAdministrator": {
+          "description": "Chạy SLPaste với quyền Quản trị viên để có thể dán vào các cửa sổ đang chạy elevated.",
+          "title": "Chạy với quyền Quản trị (Admin)"
+        }
+      },
+      "preview": {
+        "delay": {
+          "description": "Thời gian chờ khi di chuột vào thẻ trước khi cửa sổ xem trước bật lên.",
+          "options": {
+            "ms300": "300ms",
+            "ms500": "500ms",
+            "ms1000": "1000ms"
+          },
+          "title": "Độ trễ xem trước"
+        },
+        "hover": {
+          "description": "Tự động mở khung xem trước đầy đủ khi di chuột lên thẻ.",
+          "title": "Xem trước khi di chuột"
+        },
+        "space": {
+          "description": "Nhấn giữ phím Space để xem trước toàn bộ nội dung mục đang chọn.",
+          "title": "Xem trước bằng phím Space"
+        }
+      },
+      "search": {
+        "clearOnHide": {
+          "description": "Xóa từ khóa tìm kiếm cũ để hiển thị đầy đủ danh sách ở lần mở sau.",
+          "title": "Xóa ô tìm kiếm khi mở lại"
+        },
+        "defaultFocus": {
+          "description": "Tự động đặt con trỏ vào ô tìm kiếm mỗi khi mở cửa sổ clipboard để gõ ngay.",
+          "title": "Tự tập trung vào ô tìm kiếm"
+        },
+        "sort": {
+          "description": "Chọn thứ tự sắp xếp mặc định cho danh sách lịch sử.",
+          "options": {
+            "createdAtDesc": "Thời gian tạo mới nhất",
+            "updatedAtDesc": "Thời gian dùng gần nhất",
+            "useCountDesc": "Tần suất sử dụng cao nhất"
+          },
+          "title": "Thứ tự sắp xếp mặc định"
+        }
+      },
+      "sensitive": {
+        "collectSecrets": {
+          "description": "Cho phép hoặc chặn lưu tự động các chuỗi có dạng mật khẩu, API key, token.",
+          "title": "Lưu nội dung nhạy cảm"
+        },
+        "redactSecrets": {
+          "description": "Che phần giữa bằng dấu * cho các mục nhạy cảm, chỉ hiện ký tự đầu và cuối.",
+          "title": "Che mờ nội dung nhạy cảm"
+        }
+      },
+      "shortcuts": {
+        "openClipboard": {
+          "description": "Mở hoặc ẩn nhanh cửa sổ lịch sử clipboard.",
+          "placeholder": "Alt+C",
+          "title": "Mở cửa sổ Clipboard"
+        },
+        "openPreference": {
+          "description": "Mở hoặc ẩn cửa sổ Cài đặt.",
+          "placeholder": "Alt+X",
+          "title": "Mở cửa sổ Cài đặt"
+        },
+        "winV": {
+          "description": "Dùng tổ hợp Win+V để gọi SLPaste thay cho bảng lịch sử mặc định của Windows.",
+          "title": "Thay thế phím Win+V mặc định"
+        }
+      },
+      "source": {
+        "appTransfer": {
+          "addApp": "Thêm ứng dụng",
+          "allTitle": "Ứng dụng hiện có",
+          "appFileFilter": "Tệp thực thi ứng dụng",
+          "ignoredTitle": "Ứng dụng đang bỏ qua",
+          "itemsUnit": "ứng dụng",
+          "itemUnit": "ứng dụng",
+          "refreshApps": "Tải lại danh sách",
+          "searchPlaceholder": "Tìm ứng dụng"
+        },
+        "excludedApps": {
+          "description": "Nội dung sao chép từ những ứng dụng này sẽ không được lưu vào lịch sử.",
+          "title": "Ứng dụng bỏ qua"
+        }
+      },
+      "updates": {
+        "autoCheck": {
+          "description": "Định kỳ kiểm tra xem có phiên bản SLPaste mới hay không.",
+          "title": "Tự động kiểm tra cập nhật"
+        },
+        "beta": {
+          "description": "Nhận cả các phiên bản thử nghiệm Beta khi kiểm tra cập nhật.",
+          "title": "Nhận bản thử nghiệm Beta"
+        },
+        "frequency": {
+          "description": "Tần suất tự động kiểm tra bản phát hành mới.",
+          "options": {
+            "daily": "Hằng ngày",
+            "monthly": "Hằng tháng",
+            "weekly": "Hằng tuần"
+          },
+          "title": "Tần suất kiểm tra"
+        },
+        "nightly": {
+          "description": "Nhận các bản dựng Nightly mới nhất khi kiểm tra cập nhật.",
+          "title": "Nhận bản dựng Nightly"
+        }
+      },
+      "window": {
+        "idleDestroySeconds": {
+          "description": "Giải phóng WebView của cửa sổ phụ (Cài đặt, Xem trước) sau thời gian ẩn này để tiết kiệm RAM.",
+          "title": "Thời gian giải phóng cửa sổ phụ"
+        },
+        "lightweightMode": {
+          "description": "Tạm dừng làm mới khi cửa sổ ẩn và giải phóng tài nguyên phụ khi rảnh.",
+          "title": "Chế độ siêu nhẹ tiết kiệm RAM"
+        },
+        "position": {
+          "description": "Chọn vị trí xuất hiện mỗi khi mở cửa sổ clipboard.",
+          "options": {
+            "center": "Giữa màn hình",
+            "followCursor": "Theo con trỏ chuột",
+            "remember": "Nhớ vị trí lần trước"
+          },
+          "title": "Vị trí mở cửa sổ"
+        },
+        "scrollToTopOnOpen": {
+          "description": "Tự cuộn lên đầu danh sách mới nhất mỗi lần mở cửa sổ clipboard.",
+          "title": "Cuộn về đầu khi mở"
+        },
+        "selectCategoryOnOpen": {
+          "description": "Chọn loại nội dung hiển thị mặc định mỗi lần mở cửa sổ.",
+          "options": {
+            "all": "Tất cả",
+            "files": "Tệp tin",
+            "image": "Hình ảnh",
+            "preserve": "Giữ lựa chọn gần nhất",
+            "text": "Văn bản"
+          },
+          "title": "Loại nội dung khi mở"
+        },
+        "selectGroupOnOpen": {
+          "description": "Chọn nhóm tùy chỉnh hiển thị mặc định mỗi lần mở cửa sổ.",
+          "options": {
+            "all": "Tất cả",
+            "missingGroup": "Nhóm đã bị xóa",
+            "preserve": "Giữ lựa chọn gần nhất"
+          },
+          "title": "Nhóm khi mở"
+        },
+        "selectRangeOnOpen": {
+          "description": "Chọn phạm vi hiển thị mặc định mỗi lần mở cửa sổ.",
+          "options": {
+            "all": "Tất cả",
+            "favorite": "Yêu thích",
+            "preserve": "Giữ lựa chọn gần nhất"
+          },
+          "title": "Phạm vi khi mở"
+        }
+      }
+    },
+    "tabs": {
+      "about": {
+        "title": "Giới thiệu"
+      },
+      "data": {
+        "title": "Dữ liệu"
+      },
+      "organize": {
+        "title": "Lịch sử"
+      },
+      "record": {
+        "title": "Ghi nhận"
+      },
+      "reuse": {
+        "title": "Thao tác"
+      },
+      "shortcuts": {
+        "title": "Phím tắt"
+      },
+      "workflow": {
+        "title": "Giao diện"
+      }
+    }
+  },
+  "search": {
+    "empty": "Không tìm thấy cài đặt phù hợp",
+    "placeholder": "Tìm kiếm cài đặt"
+  },
+  "status": {
+    "alwaysOn": "Mặc định",
+    "comingSoon": "Sắp ra mắt",
+    "experimental": "Thử nghiệm",
+    "requiresBackend": "Đang chờ"
+  },
+  "storage": {
+    "error": "Tính dung lượng thất bại",
+    "loading": "Đang tính toán",
+    "title": "Dung lượng cục bộ",
+    "usage": "{{total}} / {{target}}"
+  },
+  "storageLocation": {
+    "change": "Đổi thư mục lưu dữ liệu",
+    "open": "Mở thư mục dữ liệu",
+    "pickTitle": "Chọn thư mục lưu dữ liệu mới",
+    "reset": "Khôi phục thư mục mặc định",
+    "resetConfirmContent": "SLPaste sẽ di chuyển cơ sở dữ liệu lịch sử, cài đặt và bộ nhớ đệm về thư mục mặc định, sau đó xóa thư mục tùy chỉnh hiện tại.",
+    "resetConfirmTitle": "Khôi phục thư mục dữ liệu mặc định"
+  }
+}

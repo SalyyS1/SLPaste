@@ -1,0 +1,29 @@
+{
+  "empty": {
+    "content": "Không có nội dung xem trước",
+    "files": "Không có đường dẫn tệp",
+    "imageMissing": "Tệp hình ảnh không còn tồn tại",
+    "text": "Văn bản trống"
+  },
+  "file": {
+    "folder": "Thư mục",
+    "item": "Tệp tin",
+    "missingPath": "Không tìm thấy đường dẫn",
+    "shownCount": "Đang hiện {{shown}} trên tổng {{total}} mục"
+  },
+  "image": {
+    "alt": "Xem trước hình ảnh clipboard"
+  },
+  "meta": {
+    "characters": "{{count}} ký tự",
+    "contentViewer": "Trình xem nội dung",
+    "filesLoaded": "Đã tải {{count}} mục",
+    "unknownSize": "Không rõ dung lượng"
+  },
+  "title": {
+    "files": "{{count}} tệp tin",
+    "image": "Xem trước hình ảnh",
+    "loading": "Đang tải",
+    "text": "Xem trước văn bản"
+  }
+}

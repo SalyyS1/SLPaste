@@ -1,0 +1,24 @@
+{
+  "actions": {
+    "add": "Thêm",
+    "cancel": "Hủy",
+    "clear": "Xóa sạch",
+    "delete": "Xóa",
+    "open": "Mở",
+    "reset": "Đặt lại",
+    "save": "Lưu"
+  },
+  "app": {
+    "tagline": "Trình quản lý Clipboard đa nền tảng nhẹ và hiện đại"
+  },
+  "shortcutRecorder": {
+    "clear": "Xóa phím tắt",
+    "click": "Bấm để ghi phím tắt",
+    "conflict": "{{shortcut}} đang được dùng bởi \"{{label}}\"",
+    "press": "Nhấn tổ hợp phím"
+  },
+  "units": {
+    "items": "{{count}} mục",
+    "settings": "{{count}} cài đặt"
+  }
+}

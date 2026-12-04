@@ -1,0 +1,47 @@
+{
+  "actions": {
+    "cancel": "Hủy",
+    "checkAgain": "Kiểm tra lại",
+    "download": "Cài bản cập nhật",
+    "install": "Cài đặt và khởi động lại",
+    "later": "Nhắc lại sau",
+    "ok": "Đồng ý",
+    "releaseNotes": "Xem ghi chú phát hành",
+    "skip": "Bỏ qua phiên bản này"
+  },
+  "description": {
+    "available": "Đã có SLPaste {{version}} (bạn đang dùng {{currentVersion}}). Bạn có muốn cập nhật ngay không?",
+    "checkError": "Không thể kiểm tra cập nhật lúc này. Vui lòng thử lại sau.",
+    "checking": "Đang kết nối tới máy chủ phát hành...",
+    "downloaded": "Bản cập nhật đã tải xong và sẵn sàng cài đặt.",
+    "downloading": "Đang tải xuống SLPaste {{version}}. Vui lòng đợi.",
+    "error": "Đã xảy ra lỗi trong quá trình kiểm tra hoặc cài đặt cập nhật.",
+    "idle": "Kiểm tra xem có phiên bản SLPaste mới trên GitHub Releases hay không.",
+    "latest": "Bạn đang sử dụng phiên bản mới nhất ({{currentVersion}}).",
+    "updateError": "Có lỗi xảy ra khi cập nhật. Vui lòng thử lại."
+  },
+  "options": {
+    "autoCheck": "Tự động kiểm tra cập nhật"
+  },
+  "releaseNotes": {
+    "empty": "Phiên bản này không có ghi chú phát hành kèm theo.",
+    "title": "Ghi chú phát hành:"
+  },
+  "status": {
+    "available": "Đã có phiên bản SLPaste mới!",
+    "checkError": "Không kiểm tra được cập nhật",
+    "checking": "Đang kiểm tra cập nhật...",
+    "downloaded": "Sẵn sàng cài đặt",
+    "downloading": "Đang tải bản cập nhật...",
+    "error": "Cập nhật thất bại",
+    "idle": "Cập nhật phần mềm",
+    "latest": "SLPaste đã ở bản mới nhất",
+    "updateError": "Cập nhật thất bại"
+  },
+  "title": {
+    "checking": "Cập nhật phần mềm",
+    "downloading": "Đang cập nhật SLPaste",
+    "idle": "Cập nhật phần mềm",
+    "ready": "Đang cập nhật SLPaste"
+  }
+}
