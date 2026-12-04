@@ -418,7 +418,7 @@ impl KeywordFilter {
 
         let fts_viable = trimmed
             .split_whitespace()
-            .all(|token| token.chars().count() >= 3 && token.chars().all(|c| c.is_ascii_alphanumeric()));
+            .all(|token| token.chars().count() >= 3);
 
         if fts_viable {
             if let Some(expr) = build_fts_expr(trimmed) {
